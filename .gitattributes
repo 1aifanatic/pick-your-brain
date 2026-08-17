@@ -1,0 +1,18 @@
+# Normalize line endings so contributors on Windows, macOS and Linux don't
+# produce whole-file diffs. Text files are stored LF in the repo and checked
+# out with the platform's native endings.
+* text=auto
+
+*.ts   text eol=lf
+*.tsx  text eol=lf
+*.js   text eol=lf
+*.mjs  text eol=lf
+*.json text eol=lf
+*.css  text eol=lf
+*.md   text eol=lf
+*.sql  text eol=lf
+*.toml text eol=lf
+*.yml  text eol=lf
+*.svg  text eol=lf
+
+package-lock.json -diff linguist-generated

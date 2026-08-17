@@ -1,0 +1,67 @@
+name: Bug report
+description: Something broke or behaved unexpectedly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report this. Please fill in what you can — partial reports are still useful.
+
+  - type: dropdown
+    id: view
+    attributes:
+      label: Which view were you in?
+      options:
+        - Participant (/r/CODE)
+        - Host dashboard (/r/CODE/host)
+        - Big screen (/r/CODE/screen)
+        - Homepage
+        - Not sure / multiple
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what actually happened?
+      placeholder: I starred a question and expected it to spotlight on the big screen, but…
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start a room
+        2. Ask two questions from a phone
+        3. …
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome 130 on Windows 11 / Safari on iOS 18
+    validations:
+      required: false
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you hit this?
+      options:
+        - The hosted app (pickyourbrain.aifanatic.pro)
+        - Local dev (npm run dev)
+        - My own build
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or console errors
+      description: This is a very visual app — a screenshot or recording helps enormously.
+    validations:
+      required: false

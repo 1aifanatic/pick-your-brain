@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Pick Your Brain design tokens: resolved by ui-ux-pro-max (Vibrant & Block-based).
+ * Indigo (#4F46E5) grounds the brand; energetic orange (#EA580C) carries every
+ * CTA and the "fun" energy. This is a deliberate indigo+orange duotone, NOT the
+ * lazy indigo→violet→pink default (no purple, no gradient text, no blobs).
+ * See design-system/pick-your-brain/MASTER.md.
+ */
+@theme inline {
+  --color-bg: #eef2ff; /* background */
+  --color-surface: #ffffff;
+  --color-ink: #1e1b4b; /* foreground */
+  --color-ink-soft: #43389a;
+  --color-muted: #ebeef8;
+  --color-border: #c7d2fe;
+  --color-primary: #4f46e5; /* indigo */
+  --color-primary-soft: #818cf8; /* secondary */
+  --color-accent: #ea580c; /* energetic orange, CTA/energy */
+  --color-accent-soft: #fb923c;
+  --color-destructive: #dc2626;
+  --color-ring: #4f46e5;
+  --color-star: #f59e0b;
+
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fredoka);
+
+  /* Spacing: density 3/10 (spacious) */
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(30, 27, 75, 0.08);
+  --shadow-md: 0 6px 16px rgba(30, 27, 75, 0.12);
+  --shadow-lg: 0 12px 28px rgba(30, 27, 75, 0.16);
+  --shadow-xl: 0 24px 48px rgba(30, 27, 75, 0.22);
+
+  --animate-storm-rise: storm-rise 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-pop-in: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  --animate-slide-in: slide-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+/* Big-screen projection uses a deep indigo stage so floating emoji and
+   question cards pop. Applied only on /screen. */
+.stage-dark {
+  background:
+    radial-gradient(120% 120% at 50% 0%, #312e81 0%, #1e1b4b 55%, #0b0a23 100%);
+  color: #f5f3ff;
+}
+
+/* Signature element: emoji reaction storm. Emojis rise, drift and fade. */
+@keyframes storm-rise {
+  0% {
+    transform: translate3d(0, 40px, 0) scale(0.5) rotate(var(--drift, 0deg));
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--end-x, 0px), -78vh, 0) scale(1.25)
+      rotate(var(--drift, 0deg));
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in {
+  0% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes laser-sweep {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer-pulse {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.25), 0 0 50px rgba(79, 70, 229, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(245, 158, 11, 0.5), 0 0 80px rgba(234, 88, 12, 0.25);
+  }
+}
+
+.animate-laser {
+  animation: laser-sweep 2.2s ease-in-out infinite;
+}
+
+.animate-shimmer-pulse {
+  animation: shimmer-pulse 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Hide scrollbars on chip rows but keep scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

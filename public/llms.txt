@@ -1,0 +1,21 @@
+# Pick Your Brain
+
+> Free, no-login live Q&A for team meetings and AMAs.
+
+Pick Your Brain is a live audience Q&A board. A host starts a room, the team scans a QR
+code to join, asks anonymous questions, upvotes the ones they care about, and fires emoji
+reactions that float across the host's big screen in real time.
+
+## How it works
+1. Host starts a room → gets a QR code + join link.
+2. Participants scan → ask, upvote, react (no account, no install).
+3. Host stars and answers the top questions live, projected on the big screen.
+
+## Stack
+Next.js 16 (App Router, React 19) with TypeScript and Tailwind CSS. Icons by
+lucide-react. No accounts, no tracking, no third-party analytics.
+
+## Links
+- App: https://pickyourbrain.aifanatic.pro
+- Privacy: /privacy
+- Terms: /terms

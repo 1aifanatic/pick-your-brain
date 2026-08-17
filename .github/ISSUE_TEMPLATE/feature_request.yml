@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest an idea for Pick Your Brain
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you write this up: accounts/sign-in, moderation queues, live polls,
+        payments, native apps, AI summaries, video and SSO are deliberately out of
+        scope for v1 (see `PRODUCT.md`). You can still make the case for one — just
+        know the default answer is "not yet, it would cost the product its no-login
+        simplicity."
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the situation you hit in a real meeting, not the solution.
+      placeholder: When I run an all-hands with 200 people, I can't…
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Would you like to build it?
+      options:
+        - label: I'd be up for opening a PR for this (help is very welcome, and you'll get support in the thread)
+          required: false
